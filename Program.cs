@@ -194,4 +194,36 @@ namespace BankCoursework
             }
             Console.WriteLine("Операция выполнена!");
         }
+        static void StatementMenu()
+        {
+            Console.Write("Номер счета: ");
+            string num = Console.ReadLine();
+
+
+            if (string.IsNullOrWhiteSpace(num))
+                throw new Exception("Номер счета не может быть пустым!");
+
+            BankAccount acc = FindAccount(num);
+            if (acc == null) throw new Exception("Счет не найден.");
+            acc.ShowHistory();
+        }
+
+        static void SearchMenu()
+        {
+            Console.Write("Введите имя или его часть: ");
+
+            if (string.IsNullOrWhiteSpace(query))
+                throw new Exception("Строка поиска не может быть пустой!");
+
+            bool found = false;
+            foreach (var acc in accounts)
+            {
+                if (acc.OwnerName.ToLower().Contains(query.ToLower()))
+                {
+                    Console.WriteLine($"Найден: {acc.AccountNumber} - {acc.OwnerName} (Баланс: {acc.Balance})");
+                    found = true;
+                }
+            }
+            if (!found) Console.WriteLine("Ничего не найдено.");
+        }
     }
