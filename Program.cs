@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace BankCoursework
@@ -225,5 +226,29 @@ namespace BankCoursework
                 }
             }
             if (!found) Console.WriteLine("Ничего не найдено.");
+        }
+        static BankAccount FindAccount(string num)
+        {
+            foreach (var acc in accounts)
+            {
+                if (acc.AccountNumber == num) return acc;
+            }
+            return null;
+        }
+
+        static void SaveData()
+        {
+            string json = JsonSerializer.Serialize(accounts, new JsonSerializerOptions { WriteIndented = true });
+            File.WriteAllText(fileName, json);
+            Console.WriteLine("Данные сохранены в файл.");
+        }
+
+        static void LoadData()
+        {
+            if (File.Exists(fileName))
+            {
+                string json = File.ReadAllText(fileName);
+                accounts = JsonSerializer.Deserialize<List<BankAccount>>(json);
+            }
         }
     }
