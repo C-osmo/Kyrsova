@@ -77,9 +77,42 @@ namespace BankCoursework
 
     class Program
     {
+        static List<BankAccount> accounts = new List<BankAccount>();
+        static string fileName = "bank.json";
+
         static void Main(string[] args)
         {
-            Console.WriteLine("Система инициализирована.");
+            LoadData();
+
+            while (true)
+            {
+                Console.Clear();
+                Console.WriteLine("1. Создать счет");
+                Console.WriteLine("2. Все счета (сортировка по балансу)");
+                Console.WriteLine("3. Пополнить / Снять / Перевести");
+                Console.WriteLine("4. Выписка");
+                Console.WriteLine("5. Поиск по фамилии");
+                Console.WriteLine("0. Сохранить и выйти");
+                Console.Write("Выбор: ");
+
+                string choice = Console.ReadLine();
+
+                try
+                {
+                    if (choice == "1") CreateAccount();
+                    else if (choice == "2") ShowAllAccounts();
+                    else if (choice == "3") TransactionMenu();
+                    else if (choice == "4") StatementMenu();
+                    else if (choice == "5") SearchMenu();
+                    else if (choice == "0") { SaveData(); break; }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"\nОШИБКА: {ex.Message}");
+                }
+
+                Console.WriteLine("\nНажмите Enter...");
+                Console.ReadLine();
+            }
         }
     }
-}
