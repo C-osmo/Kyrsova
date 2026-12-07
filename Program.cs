@@ -115,4 +115,27 @@ namespace BankCoursework
                 Console.ReadLine();
             }
         }
+        static void CreateAccount()
+        {
+            Console.Write("Номер счета: ");
+            string num = Console.ReadLine();
+
+           
+            if (string.IsNullOrWhiteSpace(num))
+                throw new Exception("Номер счета не может быть пустым!");
+
+            foreach (var acc in accounts)
+                if (acc.AccountNumber == num) throw new Exception("Такой номер уже есть!");
+
+            Console.Write("Владелец: ");
+            string owner = Console.ReadLine();
+
+           
+            if (string.IsNullOrWhiteSpace(owner))
+                throw new Exception("Имя владельца не может быть пустым!");
+
+          
+            accounts.Add(new StandardAccount(num, owner));
+            Console.WriteLine("Счет создан!");
+        }
     }
