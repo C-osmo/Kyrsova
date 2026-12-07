@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -121,7 +122,7 @@ namespace BankCoursework
             Console.Write("Номер счета: ");
             string num = Console.ReadLine();
 
-           
+
             if (string.IsNullOrWhiteSpace(num))
                 throw new Exception("Номер счета не может быть пустым!");
 
@@ -131,11 +132,11 @@ namespace BankCoursework
             Console.Write("Владелец: ");
             string owner = Console.ReadLine();
 
-           
+
             if (string.IsNullOrWhiteSpace(owner))
                 throw new Exception("Имя владельца не может быть пустым!");
 
-          
+
             accounts.Add(new StandardAccount(num, owner));
             Console.WriteLine("Счет создан!");
         }
@@ -212,7 +213,7 @@ namespace BankCoursework
         static void SearchMenu()
         {
             Console.Write("Введите имя или его часть: ");
-
+            string query = Console.ReadLine();
             if (string.IsNullOrWhiteSpace(query))
                 throw new Exception("Строка поиска не может быть пустой!");
 
@@ -252,3 +253,4 @@ namespace BankCoursework
             }
         }
     }
+}
