@@ -138,4 +138,18 @@ namespace BankCoursework
             accounts.Add(new StandardAccount(num, owner));
             Console.WriteLine("Счет создан!");
         }
-    }
+        static void ShowAllAccounts()
+        {
+            for (int i = 0; i < accounts.Count; i++)
+            {
+                for (int j = i + 1; j < accounts.Count; j++)
+                {
+                    if (accounts[j].Balance > accounts[i].Balance)
+                    {
+                        var temp = accounts[i];
+                        accounts[i] = accounts[j];
+                        accounts[j] = temp;
+                    }
+                }
+            }
+        }
