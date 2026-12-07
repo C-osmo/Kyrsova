@@ -152,4 +152,46 @@ namespace BankCoursework
                     }
                 }
             }
+
+            Console.WriteLine($"\n{"Номер",-10} | {"Владелец",-15} | {"Тип",-10} | {"Баланс",-10}");
+            foreach (var acc in accounts)
+            {
+                Console.WriteLine($"{acc.AccountNumber,-10} | {acc.OwnerName,-15} | {acc.TypeName,-10} | {acc.Balance,-10}");
+            }
         }
+        static void TransactionMenu()
+        {
+            Console.Write("Номер счета: ");
+            string num = Console.ReadLine();
+
+
+            if (string.IsNullOrWhiteSpace(num))
+                throw new Exception("Номер счета не может быть пустым!");
+
+            BankAccount acc = FindAccount(num);
+            if (acc == null) throw new Exception("Счет не найден.");
+
+            Console.WriteLine("1-Пополнить, 2-Снять, 3-Перевести: ");
+            string action = Console.ReadLine();
+
+            Console.Write("Сумма: ");
+            if (!decimal.TryParse(Console.ReadLine(), out decimal amount))
+                throw new Exception("Введено не число!");
+
+            if (action == "1") acc.Deposit(amount);
+            else if (action == "2") acc.Withdraw(amount);
+            else if (action == "3")
+            {
+                Console.Write("Номер счета получателя: ");
+                string targetNum = Console.ReadLine();
+
+                if (string.IsNullOrWhiteSpace(targetNum))
+                    throw new Exception("Номер счета получателя не может быть пустым!");
+
+                BankAccount target = FindAccount(targetNum);
+                if (target == null) throw new Exception("Счет получателя не найден.");
+                acc.Transfer(target, amount);
+            }
+            Console.WriteLine("Операция выполнена!");
+        }
+    }
